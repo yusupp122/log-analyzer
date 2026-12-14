@@ -1,13 +1,17 @@
-from collections import Counter
+from datetime import datetime
 
-failed = Counter()
+failed = {}
 
 with open("auth.log") as log:
     for line in log:
         if "Failed password" in line:
             ip = line.split(" from ")[1].split()[0]
-            failed[ip] += 1
+            time = datetime.strptime("2026 " + line[:15], "%Y %b %d %H:%M:%S")
+            failed.setdefault(ip, []).append(time)
 
-for ip, total in failed.most_common():
-    status = "SUSPICIOUS" if total >= 3 else "ok"
-    print(ip, total, status)
+for ip, times in failed.items():
+    status = "ok"
+    for first, third in zip(times, times[2:]):
+        if (third - first).total_seconds() <= 60:
+            status = "SUSPICIOUS"
+    print(ip, len(times), status)

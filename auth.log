@@ -3,3 +3,6 @@ Dec 13 10:01:05 lab sshd[102]: Failed password for root from 203.0.113.5 port 50
 Dec 13 10:01:09 lab sshd[103]: Failed password for admin from 203.0.113.5 port 50124 ssh2
 Dec 13 10:02:11 lab sshd[104]: Accepted password for yusuf from 198.51.100.7 port 40022 ssh2
 Dec 13 10:03:40 lab sshd[105]: Failed password for yusuf from 198.51.100.7 port 40025 ssh2
+Dec 13 11:00:00 lab sshd[200]: Failed password for budi from 192.0.2.9 port 41000 ssh2
+Dec 13 11:10:00 lab sshd[200]: Failed password for budi from 192.0.2.9 port 41000 ssh2
+Dec 13 11:20:00 lab sshd[200]: Failed password for budi from 192.0.2.9 port 41000 ssh2
